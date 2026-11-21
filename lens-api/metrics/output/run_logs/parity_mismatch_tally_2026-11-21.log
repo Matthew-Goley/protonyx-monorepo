@@ -1,0 +1,30 @@
+# Supplementary, not a harness: full tally of parity mismatches (console caps the list at 200).
+# Produced by running parity_harness.run_engine() + _diff() in-process, offline, same setup; read-only.
+total mismatches: 3009   runs with >=1 mismatch: 126 / 150
+top-level result keys affected: {'brief': 123, 'pool_results': 2886}
+  caution_score: 0 runs differ
+  action_type: 0 runs differ
+  net_cta_delta: 0 runs differ
+ctas* entries: 0
+projected_positions* entries: 0
+pool_results analyzers affected: {'dividends': 600, 'earnings': 2286}
+
+all field families:
+    258  pool_results.earnings.ticker_results.*.details.days_until
+    258  pool_results.earnings.ticker_results.*.details.next_earnings_date
+    258  pool_results.earnings.ticker_results.*.value
+    246  pool_results.earnings.ticker_results.*.details.eps_estimate
+    228  pool_results.earnings.ticker_results.*.flag
+    228  pool_results.earnings.ticker_results.*.severity
+    180  pool_results.dividends.ticker_results.*.details.days_until
+    177  pool_results.dividends.ticker_results.*.details.next_ex_date
+    156  pool_results.dividends.ticker_results.*.details.annual_yield_pct
+    123  brief
+    117  pool_results.earnings.portfolio_result.details.nearest_days
+    117  pool_results.earnings.portfolio_result.details.nearest_eps
+    117  pool_results.earnings.portfolio_result.details.nearest_ticker
+    117  pool_results.earnings.portfolio_result.value
+    114  pool_results.earnings.portfolio_result.details.tickers_with_upcoming
+    114  pool_results.earnings.portfolio_result.flag
+    114  pool_results.earnings.portfolio_result.severity
+     87  pool_results.dividends.portfolio_result.details.portfolio_yield_pct

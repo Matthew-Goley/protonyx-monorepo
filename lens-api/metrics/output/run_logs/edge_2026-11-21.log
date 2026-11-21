@@ -1,0 +1,26 @@
+# cmd: PYTHONDONTWRITEBYTECODE=1 python -c <wrapper> : runs tests/edge/run_edge_report.py main() unmodified, with edge_common.REPORT_PATH redirected to metrics/output/run_logs/edge_report_2026-11-21.json so the tracked tests/edge/edge_report.json is not overwritten
+# started: 2026-11-21T10:35:11-06:00
+========================================================================
+LENS ENGINE - EDGE-CASE INVARIANT REPORT
+========================================================================
+portfolios run          : 63
+HARD violations (gating): 0
+SOFT violations (report): 1
+portfolios with any     : 1
+
+-- HARD failures by invariant ------------------------------------------
+  (none)
+
+-- SOFT / judgment findings by invariant -------------------------------
+  same_issuer_aggregation            1
+
+-- Top offending portfolios --------------------------------------------
+  [adversarial     ] adv-two-share-classes      HARD=0 SOFT=1  GOOG + GOOGL (same issuer, split sector accounting)
+       (soft) same_issuer_aggregation: same-issuer group ['GOOG', 'GOOGL'] is 90% of the book (masked as 2 share classes) but the response is only holds
+
+========================================================================
+RESULT: PASS - no HARD invariant violated. (1 soft finding(s) to review.)
+========================================================================
+
+wrote edge_report_2026-11-21.json (63 portfolios)
+# exit code: 0

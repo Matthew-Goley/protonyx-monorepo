@@ -1,0 +1,5 @@
+# cmd: LENS_DATA_DIR=<scratchpad>/pytest_lensdata PYTHONDONTWRITEBYTECODE=1 python -m pytest tests/ -q -p no:cacheprovider
+# started: 2026-11-21T10:34:16-06:00
+.............                                                            [100%]
+13 passed in 1.81s
+# exit code: 0

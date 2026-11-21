@@ -1,0 +1,205 @@
+# cmd: PYTHONDONTWRITEBYTECODE=1 python tests/parity/parity_harness.py
+# started: 2026-11-21T10:34:18-06:00
+[FAIL] 3009 mismatches vs baseline:
+  01 Index Three-Fund::high.brief: "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop -> "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop
+  01 Index Three-Fund::high.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 1.181259229317433 -> 0.9520529841214914
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.SCHD.details.annual_yield_pct: 3.224615384615385 -> 2.4246153846153846
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.SCHD.details.days_until: 78 -> 32
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.SCHD.details.next_ex_date: "2026-09-23" -> "2026-12-23"
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.VXUS.details.annual_yield_pct: 2.579825493764314 -> 2.1555508579693607
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.VXUS.details.days_until: 72 -> 26
+  01 Index Three-Fund::high.pool_results.dividends.ticker_results.VXUS.details.next_ex_date: "2026-09-17" -> "2026-12-17"
+  01 Index Three-Fund::low.brief: "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop -> "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop
+  01 Index Three-Fund::low.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 1.181259229317433 -> 0.9520529841214914
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.SCHD.details.annual_yield_pct: 3.224615384615385 -> 2.4246153846153846
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.SCHD.details.days_until: 78 -> 32
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.SCHD.details.next_ex_date: "2026-09-23" -> "2026-12-23"
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.VXUS.details.annual_yield_pct: 2.579825493764314 -> 2.1555508579693607
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.VXUS.details.days_until: 72 -> 26
+  01 Index Three-Fund::low.pool_results.dividends.ticker_results.VXUS.details.next_ex_date: "2026-09-17" -> "2026-12-17"
+  01 Index Three-Fund::regular.brief: "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop -> "The portfolio is in a mixed state with 2 advancing and 0 depreciating (net slop
+  01 Index Three-Fund::regular.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 1.181259229317433 -> 0.9520529841214914
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.SCHD.details.annual_yield_pct: 3.224615384615385 -> 2.4246153846153846
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.SCHD.details.days_until: 78 -> 32
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.SCHD.details.next_ex_date: "2026-09-23" -> "2026-12-23"
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.VXUS.details.annual_yield_pct: 2.579825493764314 -> 2.1555508579693607
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.VXUS.details.days_until: 72 -> 26
+  01 Index Three-Fund::regular.pool_results.dividends.ticker_results.VXUS.details.next_ex_date: "2026-09-17" -> "2026-12-17"
+  02 Diversified Blue Chips::high.brief: "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo -> "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo
+  02 Diversified Blue Chips::high.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.2763874799311394 -> 0.13954416739194334
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.AAPL.details.annual_yield_pct: 0.33518397105484404 -> 0.16918809967530224
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.AAPL.details.days_until: 34 -> 79
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.AAPL.details.next_ex_date: "2026-08-10" -> "2027-02-08"
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.XOM.details.annual_yield_pct: 2.924731182795699 -> 1.4767025089605736
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.XOM.details.days_until: 39 -> 86
+  02 Diversified Blue Chips::high.pool_results.dividends.ticker_results.XOM.details.next_ex_date: "2026-08-15" -> "2027-02-15"
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.details.nearest_days: 23 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.details.nearest_eps: 1.89429 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.details.nearest_ticker: "AAPL" -> ""
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 2 -> 0
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.flag: true -> false
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  02 Diversified Blue Chips::high.pool_results.earnings.portfolio_result.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.details.days_until: 23 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.details.eps_estimate: 1.89429 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.details.next_earnings_date: "2026-07-30" -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.flag: true -> false
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.severity: "low" -> "none"
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.AAPL.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.details.days_until: 24 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.details.eps_estimate: 3.70382 -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.details.next_earnings_date: "2026-07-31" -> null
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.flag: true -> false
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.severity: "low" -> "none"
+  02 Diversified Blue Chips::high.pool_results.earnings.ticker_results.XOM.value: 24.0 -> 999.0
+  02 Diversified Blue Chips::low.brief: "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo -> "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo
+  02 Diversified Blue Chips::low.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.2763874799311394 -> 0.13954416739194334
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.AAPL.details.annual_yield_pct: 0.33518397105484404 -> 0.16918809967530224
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.AAPL.details.days_until: 34 -> 79
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.AAPL.details.next_ex_date: "2026-08-10" -> "2027-02-08"
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.XOM.details.annual_yield_pct: 2.924731182795699 -> 1.4767025089605736
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.XOM.details.days_until: 39 -> 86
+  02 Diversified Blue Chips::low.pool_results.dividends.ticker_results.XOM.details.next_ex_date: "2026-08-15" -> "2027-02-15"
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.details.nearest_days: 23 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.details.nearest_eps: 1.89429 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.details.nearest_ticker: "AAPL" -> ""
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 2 -> 0
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.flag: true -> false
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  02 Diversified Blue Chips::low.pool_results.earnings.portfolio_result.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.details.days_until: 23 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.details.eps_estimate: 1.89429 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.details.next_earnings_date: "2026-07-30" -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.flag: true -> false
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.severity: "low" -> "none"
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.AAPL.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.details.days_until: 24 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.details.eps_estimate: 3.70382 -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.details.next_earnings_date: "2026-07-31" -> null
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.flag: true -> false
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.severity: "low" -> "none"
+  02 Diversified Blue Chips::low.pool_results.earnings.ticker_results.XOM.value: 24.0 -> 999.0
+  02 Diversified Blue Chips::regular.brief: "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo -> "No clear consensus across holdings — 2 up, 0 down, with the portfolio-level slo
+  02 Diversified Blue Chips::regular.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.2763874799311394 -> 0.13954416739194334
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.AAPL.details.annual_yield_pct: 0.33518397105484404 -> 0.16918809967530224
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.AAPL.details.days_until: 34 -> 79
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.AAPL.details.next_ex_date: "2026-08-10" -> "2027-02-08"
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.XOM.details.annual_yield_pct: 2.924731182795699 -> 1.4767025089605736
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.XOM.details.days_until: 39 -> 86
+  02 Diversified Blue Chips::regular.pool_results.dividends.ticker_results.XOM.details.next_ex_date: "2026-08-15" -> "2027-02-15"
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.details.nearest_days: 23 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.details.nearest_eps: 1.89429 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.details.nearest_ticker: "AAPL" -> ""
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 2 -> 0
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.flag: true -> false
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  02 Diversified Blue Chips::regular.pool_results.earnings.portfolio_result.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.details.days_until: 23 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.details.eps_estimate: 1.89429 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.details.next_earnings_date: "2026-07-30" -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.flag: true -> false
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.severity: "low" -> "none"
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.AAPL.value: 23.0 -> 999.0
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.details.days_until: 24 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.details.eps_estimate: 3.70382 -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.details.next_earnings_date: "2026-07-31" -> null
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.flag: true -> false
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.severity: "low" -> "none"
+  02 Diversified Blue Chips::regular.pool_results.earnings.ticker_results.XOM.value: 24.0 -> 999.0
+  03 Core + Satellite::high.brief: "The portfolio is showing mixed signals — 0 advancing versus 1 declining, with a -> "The portfolio is showing mixed signals — 0 advancing versus 1 declining, with a
+  03 Core + Satellite::high.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.06026103506137151 -> 0.0308076078122742
+  03 Core + Satellite::high.pool_results.dividends.ticker_results.MSFT.details.annual_yield_pct: 0.904172885140731 -> 0.46224568847082315
+  03 Core + Satellite::high.pool_results.dividends.ticker_results.MSFT.details.days_until: 44 -> 89
+  03 Core + Satellite::high.pool_results.dividends.ticker_results.MSFT.details.next_ex_date: "2026-08-20" -> "2027-02-18"
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.details.nearest_days: 22 -> null
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.details.nearest_eps: 4.23745 -> null
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.details.nearest_ticker: "MSFT" -> ""
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 1 -> 0
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.flag: true -> false
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  03 Core + Satellite::high.pool_results.earnings.portfolio_result.value: 22.0 -> 999.0
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.details.days_until: 22 -> null
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.details.eps_estimate: 4.23745 -> null
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.details.next_earnings_date: "2026-07-29" -> null
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.flag: true -> false
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.severity: "low" -> "none"
+  03 Core + Satellite::high.pool_results.earnings.ticker_results.MSFT.value: 22.0 -> 999.0
+  03 Core + Satellite::low.brief: "Direction is split: 0 advancing, 1 retreating — netting out to a -1.3% portfoli -> "Direction is split: 0 advancing, 1 retreating — netting out to a -1.3% portfoli
+  03 Core + Satellite::low.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.06026103506137151 -> 0.0308076078122742
+  03 Core + Satellite::low.pool_results.dividends.ticker_results.MSFT.details.annual_yield_pct: 0.904172885140731 -> 0.46224568847082315
+  03 Core + Satellite::low.pool_results.dividends.ticker_results.MSFT.details.days_until: 44 -> 89
+  03 Core + Satellite::low.pool_results.dividends.ticker_results.MSFT.details.next_ex_date: "2026-08-20" -> "2027-02-18"
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.details.nearest_days: 22 -> null
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.details.nearest_eps: 4.23745 -> null
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.details.nearest_ticker: "MSFT" -> ""
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 1 -> 0
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.flag: true -> false
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  03 Core + Satellite::low.pool_results.earnings.portfolio_result.value: 22.0 -> 999.0
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.details.days_until: 22 -> null
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.details.eps_estimate: 4.23745 -> null
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.details.next_earnings_date: "2026-07-29" -> null
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.flag: true -> false
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.severity: "low" -> "none"
+  03 Core + Satellite::low.pool_results.earnings.ticker_results.MSFT.value: 22.0 -> 999.0
+  03 Core + Satellite::regular.brief: "Direction is split: 0 advancing, 1 retreating — netting out to a -1.3% portfoli -> "Direction is split: 0 advancing, 1 retreating — netting out to a -1.3% portfoli
+  03 Core + Satellite::regular.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.06026103506137151 -> 0.0308076078122742
+  03 Core + Satellite::regular.pool_results.dividends.ticker_results.MSFT.details.annual_yield_pct: 0.904172885140731 -> 0.46224568847082315
+  03 Core + Satellite::regular.pool_results.dividends.ticker_results.MSFT.details.days_until: 44 -> 89
+  03 Core + Satellite::regular.pool_results.dividends.ticker_results.MSFT.details.next_ex_date: "2026-08-20" -> "2027-02-18"
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.details.nearest_days: 22 -> null
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.details.nearest_eps: 4.23745 -> null
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.details.nearest_ticker: "MSFT" -> ""
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 1 -> 0
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.flag: true -> false
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  03 Core + Satellite::regular.pool_results.earnings.portfolio_result.value: 22.0 -> 999.0
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.details.days_until: 22 -> null
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.details.eps_estimate: 4.23745 -> null
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.details.next_earnings_date: "2026-07-29" -> null
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.flag: true -> false
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.severity: "low" -> "none"
+  03 Core + Satellite::regular.pool_results.earnings.ticker_results.MSFT.value: 22.0 -> 999.0
+  04 Dividend Diversified::high.brief: "Direction is split: 2 advancing, 0 retreating — netting out to a +4.1% portfoli -> "Direction is split: 2 advancing, 0 retreating — netting out to a +4.1% portfoli
+  04 Dividend Diversified::high.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.7811076166432096 -> 0.49548259815734264
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.SCHD.details.annual_yield_pct: 3.224615384615385 -> 2.4246153846153846
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.SCHD.details.days_until: 78 -> 32
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.SCHD.details.next_ex_date: "2026-09-23" -> "2026-12-23"
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.XOM.details.annual_yield_pct: 2.924731182795699 -> 1.4767025089605736
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.XOM.details.days_until: 39 -> 86
+  04 Dividend Diversified::high.pool_results.dividends.ticker_results.XOM.details.next_ex_date: "2026-08-15" -> "2027-02-15"
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.details.nearest_days: 24 -> null
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.details.nearest_eps: 3.70382 -> null
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.details.nearest_ticker: "XOM" -> ""
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 1 -> 0
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.flag: true -> false
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  04 Dividend Diversified::high.pool_results.earnings.portfolio_result.value: 24.0 -> 999.0
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.details.days_until: 24 -> null
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.details.eps_estimate: 3.70382 -> null
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.details.next_earnings_date: "2026-07-31" -> null
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.flag: true -> false
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.severity: "low" -> "none"
+  04 Dividend Diversified::high.pool_results.earnings.ticker_results.XOM.value: 24.0 -> 999.0
+  04 Dividend Diversified::low.brief: "Direction is split: 2 advancing, 0 retreating — netting out to a +4.1% portfoli -> "Direction is split: 2 advancing, 0 retreating — netting out to a +4.1% portfoli
+  04 Dividend Diversified::low.pool_results.dividends.portfolio_result.details.portfolio_yield_pct: 0.7811076166432096 -> 0.49548259815734264
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.SCHD.details.annual_yield_pct: 3.224615384615385 -> 2.4246153846153846
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.SCHD.details.days_until: 78 -> 32
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.SCHD.details.next_ex_date: "2026-09-23" -> "2026-12-23"
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.XOM.details.annual_yield_pct: 2.924731182795699 -> 1.4767025089605736
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.XOM.details.days_until: 39 -> 86
+  04 Dividend Diversified::low.pool_results.dividends.ticker_results.XOM.details.next_ex_date: "2026-08-15" -> "2027-02-15"
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.details.nearest_days: 24 -> null
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.details.nearest_eps: 3.70382 -> null
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.details.nearest_ticker: "XOM" -> ""
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.details.tickers_with_upcoming: LEN 1 -> 0
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.flag: true -> false
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.severity: "low" -> "none"
+  04 Dividend Diversified::low.pool_results.earnings.portfolio_result.value: 24.0 -> 999.0
+  04 Dividend Diversified::low.pool_results.earnings.ticker_results.XOM.details.days_until: 24 -> null
+  04 Dividend Diversified::low.pool_results.earnings.ticker_results.XOM.details.eps_estimate: 3.70382 -> null
+  04 Dividend Diversified::low.pool_results.earnings.ticker_results.XOM.details.next_earnings_date: "2026-07-31" -> null
+  04 Dividend Diversified::low.pool_results.earnings.ticker_results.XOM.flag: true -> false
+  04 Dividend Diversified::low.pool_results.earnings.ticker_results.XOM.severity: "low" -> "none"
+  ... and 2809 more
+# exit code: 1
