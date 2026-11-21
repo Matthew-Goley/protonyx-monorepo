@@ -17,9 +17,11 @@
 
 **Actionable Insight for Everyone.**
 
-Lens Arc is a portfolio analytics product for retail investors. You enter your holdings, and an analytics engine turns them into a plain-language brief to empower investors to make their best investing decisions. This repo holds the whole system: the engine, the API, the web app, the billing backend, the marketing site, and the explainer video.
+Protonyx LLC is a St. Louis based Fintech company that operates the Lens Arc software.
 
-Status: actively in development.
+Lens Arc is a portfolio analytics product for retail investors. You enter your holdings, and an analytics engine turns them into a plain-language brief to empower investors to make their best investing decisions. This repo holds the whole system: the engine, the API, the web app, the billing backend, the site and marketing materials.
+
+Status: In development and production. Revenue Generating
 
 ## Highlights
 
@@ -61,7 +63,7 @@ Design details a reader may care about:
 
 ## Does the caution score work?
 
-I measured it. For 250 portfolios on 3 disjoint dates (750 observations), the score was computed using only data available at the time, and compared with the volatility realized afterwards.
+For 250 portfolios on 3 disjoint dates (750 observations), the score was computed using only data available at the time, and compared with the volatility realized afterwards.
 
 ![Forward volatility by caution band](lens-api/metrics/output/calibration.png)
 
@@ -75,7 +77,7 @@ I measured it. For 250 portfolios on 3 disjoint dates (750 observations), the sc
 
 The Pearson correlation between caution score and forward volatility is 0.7144, and with forward maximum drawdown it is 0.7354. Higher scores do go with more volatile outcomes.
 
-**But a trivial baseline does better.** Trailing 40-day realized volatility of the same portfolio correlates 0.8092 with forward volatility, against 0.7144 for the caution score. The baseline also wins on each of the three dates separately (0.92, 0.91 and 0.87, against 0.77, 0.77 and 0.71). That makes sense, because the score's risk floor is built partly from trailing volatility, and it also folds in trade flow and trend. So the study works as a sanity check on the score and does not show that it forecasts volatility better than trailing volatility does. Details and code: [lens-api/metrics/output/run_logs/baseline_check.md](lens-api/metrics/output/run_logs/baseline_check.md).
+**But a trivial baseline does better.** Trailing 40-day realized volatility of the same portfolio correlates 0.8092 with forward volatility, against 0.7144 for the caution score. The baseline also wins on each of the three dates separately (0.92, 0.91 and 0.87, against 0.77, 0.77 and 0.71). That is logical, because the score's risk floor is built partly from trailing volatility, and it also folds in trade flow and trend. So the study works as a sanity check on the score and does not show that it forecasts volatility better than trailing volatility does. Details and code: [lens-api/metrics/output/run_logs/baseline_check.md](lens-api/metrics/output/run_logs/baseline_check.md).
 
 Caveats on this study:
 
@@ -124,12 +126,11 @@ Engineering notes: passwords are hashed with bcrypt, sessions use an httpOnly co
 
 ## Known limitations
 
-- **The engine's API key is visible in the browser.** The web app calls `lens-api` directly, and the key is built into the frontend, so it is not a secret. The planned fix is a server-side proxy through the backend.
 - No continuous integration, and the parity harness needs a frozen clock.
 - Only `lens-api` has automated tests. `lens-app` does not use strict TypeScript.
 - The Monte Carlo projection is not part of the `/analyze` response.
-- The validation studies are small: 43 tickers, one year of history, and no significance tests.
-- Nothing in this repo measures users, revenue or uptime, and none are claimed here.
+- The validation studies are small, 43 tickers over a year.
+- Nothing in this repo measures users, revenue or uptime.
 - Outside the prefetch step, the shared market-data cache can be written by concurrent requests, so the single-thread guarantee only holds during prefetch.
 
 ## Repo map
