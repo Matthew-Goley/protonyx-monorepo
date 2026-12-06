@@ -34,12 +34,27 @@ export type ProjectionMethod =
   | 'regression'
   | 'moving_average'
 
-export const PROJECTION_METHODS: ReadonlyArray<{ id: ProjectionMethod; label: string }> = [
-  { id: 'monte_carlo', label: 'Monte Carlo' },
-  { id: 'gbm', label: 'GBM' },
-  { id: 'bootstrap', label: 'Bootstrap' },
-  { id: 'regression', label: 'Regression' },
-  { id: 'moving_average', label: 'Moving Avg' },
+/**
+ * How a method is drawn. `fan` methods are distributions, so their confidence
+ * bands are the picture. `trend` methods (regression, moving average) are a
+ * single deterministic path: their band is either absent (moving average) or a
+ * sliver under the shared y domain (regression's prediction interval), which
+ * drawn as a fill reads as one fat line beside one thin one. They render as a
+ * clean line over a soft area fill instead; the regression interval stays in
+ * the tooltip. See ProjectionCompareChart's `variant`.
+ */
+export type ProjectionStyle = 'fan' | 'trend'
+
+export const PROJECTION_METHODS: ReadonlyArray<{
+  id: ProjectionMethod
+  label: string
+  style: ProjectionStyle
+}> = [
+  { id: 'monte_carlo', label: 'Monte Carlo', style: 'fan' },
+  { id: 'gbm', label: 'GBM', style: 'fan' },
+  { id: 'bootstrap', label: 'Bootstrap', style: 'fan' },
+  { id: 'regression', label: 'Regression', style: 'trend' },
+  { id: 'moving_average', label: 'Moving Avg', style: 'trend' },
 ]
 
 const TRADING_DAYS = 252

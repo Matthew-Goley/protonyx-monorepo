@@ -16,6 +16,7 @@ import { Profile } from '@/pages/Profile'
 import { Settings } from '@/pages/Settings'
 import { Success } from '@/pages/Success'
 import { Commodity } from '@/pages/Commodity'
+import { Notifications } from '@/pages/Notifications'
 
 // gcTime must outlive the persister maxAge so restored entries aren't garbage
 // collected before they can be rehydrated on the next load.
@@ -45,7 +46,7 @@ export default function App() {
         maxAge: 1000 * 60 * 60 * 24, // 24h
         buster: 'v1',
         dehydrateOptions: {
-          // Only persist successful queries — never cache an error/loading state.
+          // Only persist successful queries - never cache an error/loading state.
           // Exclude ['positions'] so raw holdings are never written to localStorage
           // at rest; they are refetched from the server on load. The derived
           // ['lens-analysis'] result stays persisted (instant paint, by design) and
@@ -114,6 +115,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Settings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute>
+                  <Notifications />
                 </ProtectedRoute>
               }
             />

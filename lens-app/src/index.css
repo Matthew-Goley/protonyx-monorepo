@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Lens Arc design system — values come from styling.md (the single source of
+  Lens Arc design system - values come from styling.md (the single source of
   truth). Tailwind v4 generates utilities from every --color-* / --text-* token
   here (there is no tailwind.config.js in effect).
 
@@ -32,7 +32,7 @@
   --color-secondary: #8b90a0;
   --color-muted: #4a4f5e;
 
-  /* Brand + semantic — DO NOT CHANGE THESE VALUES (styling.md) */
+  /* Brand + semantic - DO NOT CHANGE THESE VALUES (styling.md) */
   /* Interactive accent / selection color: a solid mid-tone of the brand gradient
      (#38bdf8 -> #60a5fa) for flat text/border/fill highlights where a gradient
      can't render. The token name `accent-teal` is legacy (the old brand was teal
@@ -111,7 +111,7 @@
   --radius-4xl: 15px;
 }
 
-/* Spacing scale (styling.md) — 8px base, every gap a multiple. Exposed for raw
+/* Spacing scale (styling.md) - 8px base, every gap a multiple. Exposed for raw
    CSS; in markup, Tailwind's p-2/4/6/8 and gap-6/8 already map to these. */
 :root {
   --space-1: 8px;
@@ -124,7 +124,7 @@
 
 /* Light theme: a `.light` class on <html> (set by ThemeContext) overrides the
    dark surface/text tokens above. Brand + semantic colors (accent-teal/blue/
-   green/red/yellow) are unchanged — they read fine on light. `:root.light` beats
+   green/red/yellow) are unchanged - they read fine on light. `:root.light` beats
    plain `:root` on specificity, so source order doesn't matter. */
 :root.light {
   /* Surfaces */
@@ -158,6 +158,10 @@
   }
   html {
     background-color: var(--color-base);
+    /* Always reserve the page scrollbar's gutter, so short pages (no scrollbar)
+       and long ones lay out at the same width and the PageHeader / TopBar do not
+       shift sideways between screens. */
+    scrollbar-gutter: stable;
   }
   body {
     background-color: var(--color-base);
@@ -185,7 +189,7 @@
   background-image: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
 }
 
-/* Signature element: tick-mark grid. Root dashboard canvas ONLY — never on
+/* Signature element: tick-mark grid. Root dashboard canvas ONLY - never on
    cards, modals, or the sidebar. #1e2028 on #111318 is meant to be sensed,
    not seen; do not raise the contrast. (styling.md §Signature Elements) */
 .tick-grid-bg {

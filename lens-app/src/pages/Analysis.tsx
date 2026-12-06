@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Settings as SettingsIcon } from 'lucide-react'
+import { useUserSettings } from '@/hooks/useUserSettings'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { isSubscribed } from '@/lib/subscription'
@@ -10,7 +12,7 @@ import { AppShell } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Panel } from '@/components/common/Panel'
 import { BriefText } from '@/components/common/BriefText'
-import { PageLoader } from '@/components/common/PageLoader'
+import { AnalysisSkeleton } from '@/components/common/Skeleton'
 import { UpgradePrompt } from '@/components/common/UpgradePrompt'
 import { Button } from '@/components/ui/button'
 import { CautionGauge } from '@/components/analysis/CautionGauge'
@@ -32,11 +34,6 @@ const DISCLAIMER =
   'Lens is an analytics tool, not a financial advisor. Everything here, readings, ' +
   'caution scores and projections, is informational only and not investment advice. ' +
   'Do your own research before making any investment decision.'
-
-// No pulse animation (styling.md §Motion): a static dim surface block.
-function Skeleton({ className }: { className?: string }) {
-  return <div className={`rounded-lg bg-card opacity-60 ${className ?? ''}`} />
-}
 
 export function Analysis() {
   const { user } = useAuth()
@@ -64,9 +61,9 @@ export function Analysis() {
   const header = (
     <PageHeader
       title="Analysis"
-      breadcrumb="Lens / Analysis"
+      breadcrumb="Lens Arc / Analysis"
       right={
-        <Button variant="outline" size="sm" onClick={() => setHistoryOpen(true)}>
+        <Button variant="outline" size="sm" className="h-8" onClick={() => setHistoryOpen(true)}>
           History
         </Button>
       }
@@ -86,7 +83,7 @@ export function Analysis() {
     return (
       <AppShell>
         {header}
-        <PageLoader />
+        <AnalysisSkeleton />
         {historyModal}
       </AppShell>
     )
@@ -112,16 +109,7 @@ export function Analysis() {
     <AppShell>
       {header}
 
-      {query.isLoading && (
-        <div className="space-y-8">
-          <p className="text-center text-sm text-muted">Running analysis...</p>
-          <Skeleton className="h-32" />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Skeleton className="h-64" />
-            <Skeleton className="h-64" />
-          </div>
-        </div>
-      )}
+      {query.isLoading && <AnalysisSkeleton />}
 
       {query.isError && (
         <Panel>
@@ -205,6 +193,17 @@ function ProjectionLab({
       ? 'All projections applied'
       : `${ctaActionLabel(ctas[selection]?.action ?? 'hold')} ${ctas[selection]?.ticker ?? ''}`.trim()
 
+  // The Animate switch persists to users.settings, but flips locally at once so
+  // the switch never waits on the round trip (reverting if the save fails).
+  const { settings, update } = useUserSettings()
+  const [animateOverride, setAnimateOverride] = useState<boolean | null>(null)
+  const animateOn = animateOverride ?? settings.animate_projections
+  const toggleAnimate = () => {
+    const next = !animateOn
+    setAnimateOverride(next)
+    update({ animate_projections: next }).catch(() => setAnimateOverride(null))
+  }
+
   const improvement = projection.improvementDollars
   const positive = improvement >= 0
 
@@ -286,11 +285,16 @@ function ProjectionLab({
             todayIndex={projection.todayIndex}
             height={440}
             showBands={projection.hasBands}
+            variant={PROJECTION_METHODS.find((m) => m.id === method)?.style ?? 'fan'}
+            revealKey={`${method}|${selection}`}
+            reveal={animateOn}
             yDomain={yDomain}
           />
 
           {/* How the future is modelled. */}
-          <div className="mt-6 flex flex-wrap gap-1 border-t border-subtle pt-4">
+          <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-subtle pt-4">
+            <ChartSettings animate={animateOn} onToggleAnimate={toggleAnimate} />
+            <span aria-hidden className="mx-2 h-5 w-px bg-subtle" />
             {PROJECTION_METHODS.map((m) => (
               <button
                 key={m.id}
@@ -311,6 +315,56 @@ function ProjectionLab({
       </div>
 
       <p className="text-xs italic leading-relaxed text-muted">{DISCLAIMER}</p>
+    </div>
+  )
+}
+
+/**
+ * Chart settings: a plain gear (no hover treatment of its own) whose box opens
+ * on hover, or on keyboard focus, holding the Animate switch. The box sits above
+ * the gear because the gear is at the bottom of the panel; its bottom padding is
+ * an invisible bridge so the pointer can travel from the gear into the box
+ * without the group losing hover.
+ */
+function ChartSettings({
+  animate,
+  onToggleAnimate,
+}: {
+  animate: boolean
+  onToggleAnimate: () => void
+}) {
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        aria-label="Chart settings"
+        className="flex h-8 w-8 cursor-default items-center justify-center text-secondary focus:outline-none focus-visible:text-primary"
+      >
+        <SettingsIcon size={16} />
+      </button>
+      <div className="absolute bottom-full left-0 z-20 hidden pb-2 group-focus-within:block group-hover:block">
+        <div className="flex w-48 items-center justify-between gap-4 rounded-xl border border-subtle bg-surface/90 px-3 py-2.5 shadow-lg shadow-black/40 backdrop-blur-md">
+          <span className="text-[13px] text-primary">Animate</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={animate}
+            aria-label="Animate projection changes"
+            onClick={onToggleAnimate}
+            className={cn(
+              'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ease-out',
+              animate ? 'bg-accent-teal' : 'bg-card-hover',
+            )}
+          >
+            <span
+              className={cn(
+                'inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200 ease-out',
+                animate ? 'translate-x-[18px]' : 'translate-x-0.5',
+              )}
+            />
+          </button>
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-# Lens Arc — GUI Styling Specification
+# Lens Arc - GUI Styling Specification
 
 > This document is the single source of truth for Lens Arc's visual design system.
 > When applying this to the codebase, every value here takes precedence over defaults.
@@ -10,7 +10,7 @@
 
 Lens Arc sits at the intersection of institutional-grade analytics and everyday usability.
 The UI communicates precision without intimidation. Every decision either serves the data or gets removed.
-The product is doing serious analytical work — the interface should feel like it knows that.
+The product is doing serious analytical work - the interface should feel like it knows that.
 
 ---
 
@@ -19,13 +19,13 @@ The product is doing serious analytical work — the interface should feel like 
 ### 1. Tick Mark Grid
 
 A sparse field of `+` crosshair ticks rendered across the main dashboard background.
-This is the ambient texture of the entire app — it references financial charting and precision,
+This is the ambient texture of the entire app - it references financial charting and precision,
 and makes every card feel like it is *plotted* on a surface rather than floating on one.
 
 Apply to the root dashboard background only. Not to cards, modals, or sidebars.
-The tick grid lives beneath everything — cards sit on top of it.
+The tick grid lives beneath everything - cards sit on top of it.
 
-**Implementation — SVG data URI (use this one):**
+**Implementation - SVG data URI (use this one):**
 
 ```css
 .tick-grid-bg {
@@ -43,7 +43,7 @@ Do not increase contrast. It should be sensed, not seen.
 ### 2. Gradient Hairlines
 
 Thin `1px` horizontal rules using the Lens Arc gradient, fading to transparent at both ends.
-Used to separate major layout zones — primarily the Caution Score panel from content below it.
+Used to separate major layout zones - primarily the Caution Score panel from content below it.
 Also used as the active indicator on the sidebar nav (left edge, vertical, 2px wide).
 
 **Horizontal hairline:**
@@ -81,7 +81,7 @@ Also used as the active indicator on the sidebar nav (left edge, vertical, 2px w
 
 **Usage rules:**
 - Maximum 2 gradient hairlines visible on any screen at once
-- Never use as a card border — only as a layout separator or nav indicator
+- Never use as a card border - only as a layout separator or nav indicator
 - Horizontal hairlines fade to transparent at both ends always
 
 ---
@@ -99,11 +99,11 @@ Also used as the active indicator on the sidebar nav (left edge, vertical, 2px w
   --color-border-subtle:  #2a2d35;   /* Dividers, table lines, card edges */
 
   /* Text */
-  --color-text-primary:   #f0f2f5;   /* Main readable text — never pure white */
+  --color-text-primary:   #f0f2f5;   /* Main readable text - never pure white */
   --color-text-secondary: #8b90a0;   /* Labels, timestamps, helper copy */
   --color-text-tertiary:  #4a4f5e;   /* Disabled, placeholder */
 
-  /* Brand Gradient — DO NOT CHANGE THESE VALUES */
+  /* Brand Gradient - DO NOT CHANGE THESE VALUES */
   --color-brand-sky:      #38bdf8;   /* gradient start */
   --color-brand-blue:     #60a5fa;   /* gradient end */
   --color-accent:         #4cb1f9;   /* solid mid-tone for flat highlights/selection/borders */
@@ -111,13 +111,13 @@ Also used as the active indicator on the sidebar nav (left edge, vertical, 2px w
   --gradient-brand-text:  linear-gradient(135deg, #38bdf8, #60a5fa);
 
   /* Semantic */
-  --color-gain:           #3ecf8e;   /* Positive returns — desaturated green */
-  --color-loss:           #f16b6b;   /* Negative returns — soft red */
-  --color-caution:        #f5a623;   /* Mid-risk amber — Caution Score tier 2 only */
+  --color-gain:           #3ecf8e;   /* Positive returns - desaturated green */
+  --color-loss:           #f16b6b;   /* Negative returns - soft red */
+  --color-caution:        #f5a623;   /* Mid-risk amber - Caution Score tier 2 only */
 }
 ```
 
-### Gradient Usage — Hard Rules
+### Gradient Usage - Hard Rules
 
 The gradient appears in exactly these four places only:
 
@@ -132,7 +132,7 @@ Nowhere else. If adding a fifth usage, remove it from one of the four above firs
 
 ## Typography
 
-**Font family:** `'Sora', sans-serif` — applied globally. No fallback mixing. Do not substitute.
+**Font family:** `'Sora', sans-serif` - applied globally. No fallback mixing. Do not substitute.
 
 ### Type Scale
 
@@ -145,8 +145,8 @@ Nowhere else. If adding a fifth usage, remove it from one of the four above firs
 | `--text-ui`         | 14px  | 500    | Nav items, button text, card subtitles       |
 | `--text-heading-sm` | 16px  | 500    | Subheadings, sidebar section labels          |
 | `--text-heading-md` | 20px  | 600    | Card titles, page section headers            |
-| `--text-metric`     | 28px  | 600    | Key data values — portfolio total, returns   |
-| `--text-score`      | 56px  | 600    | Caution Score number — this size only        |
+| `--text-metric`     | 28px  | 600    | Key data values - portfolio total, returns   |
+| `--text-score`      | 56px  | 600    | Caution Score number - this size only        |
 
 ### Tracking Rules
 
@@ -159,7 +159,7 @@ font-size <  20px  →  letter-spacing: normal (0em)
 
 Only three weights used across the entire app: `400`, `500`, `600`.
 Never use `700` or `300`.
-`600` is reserved for numbers that carry meaning — metric values and the Caution Score.
+`600` is reserved for numbers that carry meaning - metric values and the Caution Score.
 Do not use `600` on descriptive or label text.
 
 ---
@@ -191,7 +191,7 @@ Max content width: `1280px`, centered.
 ### Dashboard Structure
 
 The Caution Score panel occupies the dominant visual position.
-It is not a widget or sidebar element — it commands the page.
+It is not a widget or sidebar element - it commands the page.
 
 Grid: 12-column CSS Grid, `24px` gutters.
 Caution Score panel: 5 of 12 columns on desktop.
@@ -349,7 +349,7 @@ The score is the visual centerpiece. Largest type on the page. Most real estate.
 ```
 
 The gauge arc uses the brand gradient as its SVG stroke always.
-Score tier coloring applies to supplementary text/badges only — not the arc itself:
+Score tier coloring applies to supplementary text/badges only - not the arc itself:
 - Tier 1 (1–33): `--color-gain` (#3ecf8e)
 - Tier 2 (34–66): `--color-caution` (#f5a623)
 - Tier 3 (67–99): `--color-loss` (#f16b6b)
@@ -363,7 +363,7 @@ Line stroke:      linear gradient #38bdf8 → #60a5fa applied as SVG linearGradi
 Area fill:        same gradient at 10% opacity beneath the line
 Grid lines:       horizontal only, 1px, --color-border-subtle
 Vertical grids:   none
-Chart background: transparent — base canvas shows through
+Chart background: transparent - base canvas shows through
 Chart borders:    none
 Axis labels:      11px, weight 400, --color-text-tertiary
 Tooltip bg:       --color-bg-elevated
@@ -378,13 +378,19 @@ Tooltip radius:   8px
 **Default transition:** `200ms ease-out` on all interactive state changes.
 Never use `ease-in` on UI elements.
 
-**Caution Score arc — load animation:**
+**Caution Score arc - load animation:**
 Sweeps from `0` to actual value on page load only.
 Duration: `600ms`
 Timing: `cubic-bezier(0.16, 1, 0.3, 1)`
-This is the only *content* load animation. The one looping animation allowed is
-the `PageLoader` waiting state (a rotating brand-gradient ring around a breathing
-Lens Arc icon), shown while an analysis is still being fetched.
+This is the only *content* load animation. Loading states are static skeleton
+screens (placeholder panels laid out like the real page); there is no looping
+loader.
+
+**Projection reveal (Analysis chart):**
+When the projection method or the applied projection changes, the Lens series
+wipe in left to right from the Today line. Duration `320ms`, timing
+`cubic-bezier(0.16, 1, 0.3, 1)`. User-switchable (the chart's gear), and skipped
+under `prefers-reduced-motion`.
 
 **Page transitions:**
 `opacity: 0` to `opacity: 1` at `150ms ease-out`. No slide, scale, or blur.
@@ -393,7 +399,7 @@ Lens Arc icon), shown while an analysis is still being fetched.
 
 ---
 
-## Hard Rules — Do Not Violate
+## Hard Rules - Do Not Violate
 
 - No glassmorphism (`backdrop-filter: blur`) anywhere
 - No purple in the palette
@@ -401,7 +407,7 @@ Lens Arc icon), shown while an analysis is still being fetched.
 - No gradient usage outside the four designated cases
 - No font weight above `600`
 - No spacing values that are not multiples of `8px`
-- No box shadows — depth comes from surface color layering only
+- No box shadows - depth comes from surface color layering only
 - No sidebar icons with text labels stacked below them
 - No more than 2 gradient hairlines visible on screen simultaneously
 - No vertical grid lines in charts

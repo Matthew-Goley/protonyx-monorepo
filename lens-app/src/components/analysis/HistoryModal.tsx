@@ -55,10 +55,7 @@ export function HistoryModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-subtle p-6">
-          <div>
-            <h2 className="text-xl font-semibold text-primary">Analysis History</h2>
-            <p className="mt-1 text-sm text-secondary">Your recent Lens readings, newest first.</p>
-          </div>
+          <h2 className="text-xl font-semibold text-primary">Analysis History</h2>
           <button
             type="button"
             onClick={onClose}

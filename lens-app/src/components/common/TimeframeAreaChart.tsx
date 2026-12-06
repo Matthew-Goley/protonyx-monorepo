@@ -11,7 +11,7 @@ import { RollingNumber } from '@/components/common/RollingNumber'
 import { formatCurrency, formatSignedCurrency, formatPercent } from '@/lib/lensData'
 
 /*
-  TimeframeAreaChart — the shared "area chart + timeframe stepper + period-return
+  TimeframeAreaChart - the shared "area chart + timeframe stepper + period-return
   readout" surface. It is the single implementation behind both the dashboard
   Portfolio Value widget and the Markets / searched-ticker price chart, so the two
   behave identically: a VerticalCycleControl steps the timeframe, EquityChart draws
@@ -231,6 +231,8 @@ export function TimeframeAreaChart({
             color={chartColor}
             height={height}
             onActiveRangeChange={handleActiveRange}
+            liveValue={liveValue}
+            formatValue={formatCurrency}
           />
         </div>
         {outgoing && (
@@ -245,6 +247,7 @@ export function TimeframeAreaChart({
               timeframe={outgoing.timeframe}
               color={outgoing.color}
               height={height}
+              formatValue={formatCurrency}
             />
           </div>
         )}

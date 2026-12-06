@@ -43,7 +43,7 @@ export function Settings() {
 
   return (
     <AppShell>
-      <PageHeader title="Settings" breadcrumb="Lens / Settings" />
+      <PageHeader title="Settings" breadcrumb="Lens Arc / Settings" />
       <div className="flex flex-col gap-6 lg:flex-row">
         {/* Nav rail */}
         <nav className="w-full shrink-0 lg:w-60">

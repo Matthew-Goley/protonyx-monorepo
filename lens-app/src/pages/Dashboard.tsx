@@ -11,7 +11,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { WidgetGrid } from '@/components/dashboard/WidgetGrid'
 import { AddWidgetMenu } from '@/components/dashboard/AddWidgetMenu'
 import { Panel } from '@/components/common/Panel'
-import { PageLoader } from '@/components/common/PageLoader'
+import { DashboardSkeleton } from '@/components/common/Skeleton'
 import { UpgradePrompt } from '@/components/common/UpgradePrompt'
 import { Button } from '@/components/ui/button'
 import { DashboardEditProvider, useDashboardEdit } from '@/contexts/DashboardEditContext'
@@ -136,7 +136,7 @@ function DashboardBody() {
   const query = useLensAnalysis()
 
   const header = (
-    <PageHeader title="Dashboard" breadcrumb="Lens / Dashboard" right={<WidgetHeaderControls />} />
+    <PageHeader title="Dashboard" breadcrumb="Lens Arc / Dashboard" right={<WidgetHeaderControls />} />
   )
 
   // Wait for the positions query before deciding anything: redirecting to
@@ -145,7 +145,7 @@ function DashboardBody() {
     return (
       <AppShell>
         {header}
-        <PageLoader />
+        <DashboardSkeleton />
       </AppShell>
     )
   }
@@ -173,7 +173,7 @@ function DashboardBody() {
       <AppShell>
         {header}
 
-        {query.isLoading && <PageLoader />}
+        {query.isLoading && <DashboardSkeleton />}
 
         {query.isError && (
           <Panel>

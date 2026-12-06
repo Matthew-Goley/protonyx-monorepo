@@ -50,6 +50,9 @@ export interface UserSettings {
   volatility: VolatilitySettings
   lens_signals: LensSignals
   monte_carlo: MonteCarloSettings
+  /** Analysis page: sweep the Lens projection in left to right when the method
+   *  or the applied projection changes (the gear under the chart). */
+  animate_projections: boolean
 }
 
 export const DATE_FORMATS = ['MM/DD/YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'] as const
@@ -87,6 +90,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
     projection_period: '1 year',
     simulations: 500,
   },
+  animate_projections: true,
 }
 
 // Fold a (possibly partial / empty) server settings object over the defaults. Each
@@ -102,6 +106,8 @@ export function mergeUserSettings(raw?: Partial<UserSettings> | null): UserSetti
     volatility: { ...d.volatility, ...(r.volatility ?? {}) },
     lens_signals: { ...d.lens_signals, ...(r.lens_signals ?? {}) },
     monte_carlo: { ...d.monte_carlo, ...(r.monte_carlo ?? {}) },
+    animate_projections:
+      typeof r.animate_projections === 'boolean' ? r.animate_projections : d.animate_projections,
   }
 }
 

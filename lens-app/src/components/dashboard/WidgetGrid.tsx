@@ -1,3 +1,4 @@
+import { DashboardSkeleton } from '@/components/common/Skeleton'
 import {
   useCallback,
   useEffect,
@@ -51,18 +52,6 @@ import { cn } from '@/lib/utils'
 */
 
 const DRAG_THRESHOLD = 4 // px of movement before a pointerdown counts as a drag
-
-// Static dim placeholder shown for the frame before the cell size is measured
-// and the first layout is computed (styling.md §Motion: no pulse).
-function GridSkeleton() {
-  return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="h-56 rounded-lg bg-card opacity-60" />
-      ))}
-    </div>
-  )
-}
 
 export function WidgetGrid({ result }: { result: LensResult }) {
   const { ref, cellSize } = useGridMetrics()
@@ -373,7 +362,8 @@ export function WidgetGrid({ result }: { result: LensResult }) {
           })}
         </div>
       ) : (
-        <GridSkeleton />
+        // Same skeleton the page shows while loading, so the hand-off is seamless.
+        <DashboardSkeleton />
       )}
     </div>
   )

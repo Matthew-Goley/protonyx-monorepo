@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import {
   ComposedChart,
   Area,
@@ -42,12 +43,51 @@ export interface ProjectionCompareChartProps {
    */
   yDomain?: [number, number]
   valueFormatter?: (v: number) => string
+  /**
+   * `fan` (default) draws the confidence bands. `trend` is for single-path
+   * methods (regression, moving average): no band fills, a soft brand-gradient
+   * area under the Lens line instead, and a dot where each projection ends.
+   * Band values still reach the tooltip either way.
+   */
+  variant?: 'fan' | 'trend'
+  /**
+   * Changing this value replays a quick left-to-right sweep of the Lens
+   * projection (its line and blue fills), e.g. `${method}|${selection}`. The
+   * first value on mount does not sweep (recharts' own mount animation runs).
+   */
+  revealKey?: string
+  /** Turns the sweep on or off (the Analysis chart's Animate switch). */
+  reveal?: boolean
   /** Axis tick formatter; defaults to a compact currency. */
   tickFormatter?: (v: number) => string
   className?: string
 }
 
 const CURRENT_COLOR = CHART_COLORS.secondary
+
+// The Lens series carry this class so the reveal sweep can find their layers.
+const REVEAL_CLASS = 'lens-reveal'
+const REVEAL_MS = 320
+const REVEAL_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)'
+
+/** A `dot` renderer that draws only at the final row: the projection's endpoint. */
+function endDot(lastIndex: number, fill: string) {
+  return function EndDot(props: { cx?: number; cy?: number; index?: number }) {
+    const { cx, cy, index } = props
+    if (index !== lastIndex || cx == null || cy == null) return <g key={`end-${index}`} />
+    return (
+      <circle
+        key={`end-${index}`}
+        cx={cx}
+        cy={cy}
+        r={4}
+        fill={fill}
+        stroke={CHART_COLORS.base}
+        strokeWidth={2}
+      />
+    )
+  }
+}
 
 function compactCurrency(v: number): string {
   const abs = Math.abs(v)
@@ -155,15 +195,44 @@ export function ProjectionCompareChart({
   yDomain,
   valueFormatter,
   tickFormatter,
+  variant = 'fan',
+  revealKey,
+  reveal = true,
   className,
 }: ProjectionCompareChartProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const lastRevealKey = useRef(revealKey)
+
+  // Sweep the Lens series in from the Today line to the right edge. The clip is
+  // CSS clip-path on each series' <g>, whose bounding box starts at Today (the
+  // Lens values are null before it), so inset(0 100% 0 0) collapses it onto the
+  // Today line. Run a frame later so recharts has committed the new paths.
+  useEffect(() => {
+    if (revealKey === lastRevealKey.current) return
+    lastRevealKey.current = revealKey
+    if (!reveal) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const raf = requestAnimationFrame(() => {
+      containerRef.current?.querySelectorAll<SVGGElement>(`.${REVEAL_CLASS}`).forEach((el) => {
+        el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], {
+          duration: REVEAL_MS,
+          easing: REVEAL_EASING,
+        })
+      })
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [revealKey, reveal])
+
   const animate = useAnimateOnce()
   const fmtValue = valueFormatter ?? compactCurrency
   const fmtTick = tickFormatter ?? compactCurrency
   const todayLabel = data[todayIndex]?.label ?? 'Today'
+  const trend = variant === 'trend'
+  const bands = showBands && !trend
+  const lastIndex = data.length - 1
 
   return (
-    <div className={className} style={{ width: '100%', height }}>
+    <div ref={containerRef} className={className} style={{ width: '100%', height }}>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
           <GradientDefs />
@@ -191,7 +260,7 @@ export function ProjectionCompareChart({
             wrapperStyle={{ pointerEvents: 'none' }}
           />
 
-          {showBands && (
+          {bands && (
             <Area
               dataKey="currentBand"
               stroke="none"
@@ -203,9 +272,10 @@ export function ProjectionCompareChart({
               connectNulls
             />
           )}
-          {showBands && (
+          {bands && (
             <Area
               dataKey="lensBand"
+              className={REVEAL_CLASS}
               stroke="none"
               fill="#38bdf8"
               fillOpacity={0.1}
@@ -215,12 +285,31 @@ export function ProjectionCompareChart({
               connectNulls
             />
           )}
-          {showBands && (
+          {bands && (
             <Area
               dataKey="lensInnerBand"
+              className={REVEAL_CLASS}
               stroke="none"
               fill="#38bdf8"
               fillOpacity={0.12}
+              isAnimationActive={animate}
+              animationDuration={ANIM_DURATION}
+              animationEasing={ANIM_EASING}
+              connectNulls
+            />
+          )}
+
+          {/* Trend methods: the Lens path gets body from a soft fill down to the
+              axis floor (the dashboard equity chart's treatment), not a band. */}
+          {trend && (
+            <Area
+              dataKey="lens"
+              className={REVEAL_CLASS}
+              stroke="none"
+              fill="url(#lens-brand-area)"
+              baseValue={yDomain ? yDomain[0] : 'dataMin'}
+              activeDot={false}
+              tooltipType="none"
               isAnimationActive={animate}
               animationDuration={ANIM_DURATION}
               animationEasing={ANIM_EASING}
@@ -246,7 +335,7 @@ export function ProjectionCompareChart({
             stroke={CURRENT_COLOR}
             strokeWidth={2}
             strokeDasharray="5 4"
-            dot={false}
+            dot={trend ? endDot(lastIndex, CURRENT_COLOR) : false}
             activeDot={{ r: 4, fill: CURRENT_COLOR, stroke: CHART_COLORS.base, strokeWidth: 2 }}
             isAnimationActive={animate}
             animationDuration={ANIM_DURATION}
@@ -256,9 +345,10 @@ export function ProjectionCompareChart({
           {/* With Lens projections applied. */}
           <Line
             dataKey="lens"
+            className={REVEAL_CLASS}
             stroke="url(#lens-brand-line)"
             strokeWidth={2.5}
-            dot={false}
+            dot={trend ? endDot(lastIndex, '#38bdf8') : false}
             activeDot={{ r: 4, fill: '#38bdf8', stroke: CHART_COLORS.base, strokeWidth: 2 }}
             isAnimationActive={animate}
             animationDuration={ANIM_DURATION}

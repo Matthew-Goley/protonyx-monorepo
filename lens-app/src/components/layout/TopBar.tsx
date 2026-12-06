@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils'
 import { useTheme } from '@/contexts/ThemeContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTickerSearch } from '@/hooks/useTickerSearch'
-import { useNotifications, useMarkNotificationsRead } from '@/hooks/useNotifications'
+import { useNotifications, useMarkShownRead } from '@/hooks/useNotifications'
+import { timeAgo } from '@/lib/timeAgo'
 import { loadSearchHistory, recordSearch, clearSearchHistory } from '@/lib/searchHistory'
 
 /** A row rendered in the search dropdown - either a live search hit or a saved
@@ -213,23 +214,6 @@ function ThemeToggle() {
   )
 }
 
-/** Relative age for a notification row: "Just now", "4h ago", "3d ago", then an
- *  absolute date past a week. Hardcodes en-US like the rest of the app's date
- *  formatting (Profile, EquityChart); the `date_format` user setting is stored
- *  but not yet consumed anywhere. */
-function timeAgo(iso: string): string {
-  const then = new Date(iso)
-  const seconds = Math.floor((Date.now() - then.getTime()) / 1000)
-  if (!Number.isFinite(seconds) || seconds < 60) return 'Just now'
-  const minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return `${minutes}m ago`
-  const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours}h ago`
-  const days = Math.floor(hours / 24)
-  if (days < 7) return `${days}d ago`
-  return then.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-}
-
 /** Bell + notification feed, read from the server via useNotifications.
  *
  *  This popover is click-open rather than hover-open (the pattern the sibling
@@ -241,10 +225,9 @@ function timeAgo(iso: string): string {
 function Notifications() {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
-  const markedThisOpen = useRef(false)
+  const navigate = useNavigate()
 
   const { data: notifications = [], isLoading } = useNotifications()
-  const markRead = useMarkNotificationsRead()
 
   const unread = useMemo(() => notifications.filter((n) => !n.is_read), [notifications])
 
@@ -266,23 +249,8 @@ function Notifications() {
     }
   }, [open])
 
-  // Opening the popover marks exactly the unread rows it is showing. The ref
-  // guards it to one request per open (StrictMode's double-invoke included);
-  // depending on `unread.length` means an open that lands before the query
-  // resolves still marks the rows once they arrive, and the post-mark refetch
-  // drives the length to 0, so the effect settles instead of looping.
-  useEffect(() => {
-    if (!open) {
-      markedThisOpen.current = false
-      return
-    }
-    if (markedThisOpen.current || unread.length === 0) return
-    markedThisOpen.current = true
-    markRead.mutate(unread.map((n) => n.id))
-    // markRead is a stable react-query mutation object; re-running on it would
-    // just re-fire the request.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, unread])
+  // Opening the popover marks exactly the unread rows it is showing.
+  useMarkShownRead(open, notifications)
 
   return (
     <div ref={containerRef} className="relative">
@@ -355,6 +323,18 @@ function Notifications() {
               ))}
             </ul>
           )}
+
+          {/* The full feed lives on its own page. */}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              navigate('/notifications')
+            }}
+            className="block w-full border-t border-subtle px-4 py-2.5 text-center text-[11px] text-secondary transition-colors duration-200 ease-out hover:bg-card hover:text-accent-teal"
+          >
+            View all notifications
+          </button>
         </div>
       )}
     </div>

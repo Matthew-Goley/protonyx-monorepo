@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   AreaChart,
   Area,
@@ -7,8 +7,13 @@ import {
   Tooltip,
   ReferenceArea,
   ResponsiveContainer,
+  useXAxisScale,
+  useYAxisScale,
+  usePlotArea,
 } from 'recharts'
+import { RollingNumber } from '@/components/common/RollingNumber'
 import { CHART_COLORS, ANIM_DURATION, ANIM_EASING, useAnimateOnce } from './chartUtils'
+import { placeLiveTag, type TagPlacement } from './liveTagPlacement'
 
 export type Timeframe = '1D' | '1W' | '1M' | '3M' | '1Y' | 'ALL'
 
@@ -37,7 +42,22 @@ export interface EquityChartProps {
    * (parent falls back to the full-window change). Must be a stable callback.
    */
   onActiveRangeChange?: (range: EquityRange | null) => void
+  /**
+   * Live value for the always-on tag pinned to the latest point (portfolio
+   * equity / current price). Defaults to the last point's value.
+   */
+  liveValue?: number
+  /** Formats the live tag and the hovered value in the tooltip. */
+  formatValue?: (v: number) => string
 }
+
+const defaultFormat = (v: number) =>
+  v.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
 
 // ---------------------------------------------------------------------------
 // Date helpers (parse 'YYYY-MM-DD' as a local date, not UTC, to avoid off-by-one)
@@ -83,26 +103,80 @@ function tickIndices(n: number, count = 5): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// Tooltip: date only. The equity at the hovered point is surfaced by the parent
-// widget's big readout instead, so the tooltip just marks the time on the axis.
+// Tooltip: the date, then the value at the hovered point as a rolling number,
+// green/red against the first point of the visible window (the same baseline the
+// parent's period-return readout uses).
 // ---------------------------------------------------------------------------
 
-interface DateTooltipProps {
+interface PointTooltipProps {
   active?: boolean
   payload?: Array<{ payload?: EquityChartPoint }>
+  startValue: number
+  formatValue: (v: number) => string
 }
-function DateTooltip({ active, payload }: DateTooltipProps) {
+function PointTooltip({ active, payload, startValue, formatValue }: PointTooltipProps) {
   const row = active ? payload?.[0]?.payload : undefined
   if (!row) return null
+  const up = row.equity >= startValue
   return (
     <div className="rounded-md border border-subtle bg-surface/80 px-3 py-2 shadow-lg shadow-black/40 backdrop-blur-md">
       <p className="text-xs font-medium text-primary">{fmtFull(row.date)}</p>
+      <RollingNumber
+        value={formatValue(row.equity)}
+        className={`mt-1 block text-sm font-semibold ${up ? 'text-accent-green' : 'text-accent-red'}`}
+      />
     </div>
   )
 }
 
 // ---------------------------------------------------------------------------
-// EquityChart — area chart with a "ruler" x-axis: faint full-height guide lines
+// Live-tag placer. Renders nothing: inside the chart it reads recharts' own axis
+// scales and plot area (exact, whatever the domain or margins), projects every
+// point to pixels, picks the pill position that crosses the fewest chart lines
+// (liveTagPlacement.ts) and reports it up, so the tag itself can be plain HTML
+// (backdrop blur, Tailwind tokens) positioned over the SVG.
+// ---------------------------------------------------------------------------
+
+function LiveTagPlacer({
+  values,
+  guideIndices,
+  tagW,
+  tagH,
+  onPlace,
+}: {
+  values: number[]
+  guideIndices: number[]
+  tagW: number
+  tagH: number
+  onPlace: (p: TagPlacement | null) => void
+}) {
+  const xScale = useXAxisScale()
+  const yScale = useYAxisScale()
+  const plot = usePlotArea()
+
+  const placement = useMemo(() => {
+    if (!xScale || !yScale || !plot) return null
+    const xs: number[] = []
+    const ys: number[] = []
+    for (let i = 0; i < values.length; i++) {
+      const x = xScale(i)
+      const y = yScale(values[i])
+      if (x == null || y == null) return null
+      xs.push(x)
+      ys.push(y)
+    }
+    const guides = guideIndices.map((i) => xScale(i)).filter((g): g is number => g != null)
+    return placeLiveTag(xs, ys, guides, plot, tagW, tagH)
+  }, [xScale, yScale, plot, values, guideIndices, tagW, tagH])
+
+  useEffect(() => {
+    onPlace(placement)
+  }, [placement, onPlace])
+  return null
+}
+
+// ---------------------------------------------------------------------------
+// EquityChart - area chart with a "ruler" x-axis: faint full-height guide lines
 // through the plot with a date label at the base of each.
 // ---------------------------------------------------------------------------
 
@@ -125,8 +199,19 @@ export function EquityChart({
   color = CHART_COLORS.green,
   height = 128,
   onActiveRangeChange,
+  liveValue,
+  formatValue = defaultFormat,
 }: EquityChartProps) {
   const animate = useAnimateOnce()
+
+  // The fill gradient's id is unique per chart instance AND per color. Unique per
+  // instance because a timeframe switch briefly mounts a second EquityChart (the
+  // outgoing crossfade snapshot, still in the old color), and a shared id makes
+  // `url(#...)` resolve to whichever gradient the browser finds first. Per color
+  // because a green/red flip must change the fill reference itself: changing only
+  // the stop color could leave the old underglow painted under a recolored line.
+  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const fillId = `lens-equity-fill-${reactId}-${color.replace('#', '')}`
 
   const n = points.length
   const data = points.map((p, i) => ({ i, date: p.date, equity: p.equity }))
@@ -140,6 +225,31 @@ export function EquityChart({
   const [sel, setSel] = useState<{ start: number; end: number } | null>(null)
   const dragging = useRef(false)
   const moved = useRef(false)
+
+  // Live tag: its text, its measured size (an estimate until first measured),
+  // and where LiveTagPlacer put it. The equality guard keeps a recomputed but
+  // identical placement from re-rendering (and so from looping).
+  const tagText = formatValue(liveValue ?? points[n - 1]?.equity ?? 0)
+  const tagRef = useRef<HTMLSpanElement>(null)
+  const [tagSize, setTagSize] = useState({ w: 76, h: 20 })
+  const [tag, setTag] = useState<TagPlacement | null>(null)
+  const handlePlace = useCallback((p: TagPlacement | null) => {
+    setTag((cur) =>
+      cur && p && cur.left === p.left && cur.top === p.top && cur.dotX === p.dotX && cur.dotY === p.dotY
+        ? cur
+        : p,
+    )
+  }, [])
+  useLayoutEffect(() => {
+    const el = tagRef.current
+    if (!el) return
+    const w = el.offsetWidth
+    const h = el.offsetHeight
+    setTagSize((cur) => (cur.w === w && cur.h === h ? cur : { w, h }))
+  }, [tagText, tag])
+  const values = useMemo(() => points.map((p) => p.equity), [points])
+  const tickKey = ticks.join(',')
+  const guideIndices = useMemo(() => tickKey.split(',').map(Number), [tickKey])
 
   // Finalize a drag: keep a real (moved) selection, discard a bare click.
   const endDrag = () => {
@@ -228,7 +338,7 @@ export function EquityChart({
             style={{ cursor: 'crosshair' }}
           >
             <defs>
-              <linearGradient id="lens-equity-fill" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={color} stopOpacity={0.18} />
                 <stop offset="100%" stopColor={color} stopOpacity={0} />
               </linearGradient>
@@ -238,7 +348,7 @@ export function EquityChart({
             <XAxis dataKey="i" type="number" domain={[0, n - 1]} hide />
             <YAxis hide domain={['dataMin', 'dataMax']} />
             <Tooltip
-              content={<DateTooltip />}
+              content={<PointTooltip startValue={points[0].equity} formatValue={formatValue} />}
               cursor={{ stroke: CHART_COLORS.subtle, strokeDasharray: '3 3' }}
             />
             {/* Shaded band marking the click-drag selection (feature 2). */}
@@ -256,15 +366,56 @@ export function EquityChart({
               dataKey="equity"
               stroke={color}
               strokeWidth={2}
-              fill="url(#lens-equity-fill)"
+              fill={`url(#${fillId})`}
               baseValue="dataMin"
               activeDot={{ r: 4, fill: color, stroke: CHART_COLORS.base, strokeWidth: 2 }}
               isAnimationActive={animate}
               animationDuration={ANIM_DURATION}
               animationEasing={ANIM_EASING}
             />
+            <LiveTagPlacer
+              values={values}
+              guideIndices={guideIndices}
+              tagW={tagSize.w}
+              tagH={tagSize.h}
+              onPlace={handlePlace}
+            />
           </AreaChart>
         </ResponsiveContainer>
+
+        {/* Live tag: always shown at the latest point, hidden while the cursor
+            is on the chart (the hover tooltip takes over the readout then). A
+            pinging dot marks the point itself; the value pill sits beside it,
+            nudged by LiveTagPlacer to keep clear of the chart lines and always
+            inside the plot. */}
+        {tag && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 transition-opacity duration-200 ease-out"
+            style={{ opacity: hoverIndex == null ? 1 : 0 }}
+          >
+            <span
+              className="absolute flex h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: tag.dotX, top: tag.dotY }}
+            >
+              <span
+                className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
+                style={{ backgroundColor: color }}
+              />
+              <span
+                className="relative inline-flex h-2 w-2 rounded-full"
+                style={{ backgroundColor: color }}
+              />
+            </span>
+            <span
+              ref={tagRef}
+              className="absolute whitespace-nowrap rounded-full border bg-surface/80 px-2 py-0.5 text-[11px] font-medium tabular-nums text-primary shadow-lg shadow-black/40 backdrop-blur-md"
+              style={{ left: tag.left, top: tag.top, borderColor: color }}
+            >
+              {tagText}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Ruler labels at the base of each guide line. */}

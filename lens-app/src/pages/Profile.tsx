@@ -49,7 +49,7 @@ export function Profile() {
 
   return (
     <AppShell>
-      <PageHeader title="Profile" breadcrumb="Lens / Profile" />
+      <PageHeader title="Profile" breadcrumb="Lens Arc / Profile" />
 
       <Panel className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-4">

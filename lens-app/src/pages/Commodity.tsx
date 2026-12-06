@@ -5,7 +5,7 @@ import { TrendingUp, TrendingDown, Info, ShieldCheck, AlertTriangle } from 'luci
 import { AppShell } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Panel, CardLabel } from '@/components/common/Panel'
-import { PageLoader } from '@/components/common/PageLoader'
+import { CommoditySkeleton, ChartSkeleton } from '@/components/common/Skeleton'
 import { TimeframeAreaChart } from '@/components/common/TimeframeAreaChart'
 import { type EquityChartPoint } from '@/components/charts'
 import { AddPositionModal } from '@/components/common/AddPositionModal'
@@ -98,7 +98,8 @@ export function Commodity() {
   if (quoteQuery.isLoading) {
     return (
       <AppShell>
-        <PageLoader label={`Loading ${sym}`} />
+        <PageHeader title="Markets" breadcrumb={`Lens Arc / Markets / ${sym}`} />
+        <CommoditySkeleton />
       </AppShell>
     )
   }
@@ -106,7 +107,7 @@ export function Commodity() {
   if (quoteQuery.isError || !c) {
     return (
       <AppShell>
-        <PageHeader title="Markets" breadcrumb={`Search / ${sym}`} />
+        <PageHeader title="Markets" breadcrumb={`Lens Arc / Markets / ${sym}`} />
         <Panel className="flex flex-col items-center gap-3 py-16 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-red/10 text-accent-red">
             <AlertTriangle size={22} />
@@ -128,7 +129,7 @@ export function Commodity() {
 
   return (
     <AppShell>
-      <PageHeader title="Markets" breadcrumb={`Search / ${c.symbol}`} />
+      <PageHeader title="Markets" breadcrumb={`Lens Arc / Markets / ${c.symbol}`} />
 
       {/* Identity + live price */}
       <Panel className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -184,9 +185,7 @@ export function Commodity() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Panel className="lg:col-span-2">
           {historyQuery.isLoading ? (
-            <div className="flex h-[320px] items-center justify-center text-sm text-muted">
-              Loading price history...
-            </div>
+            <ChartSkeleton height={320} />
           ) : priceAll.length < 2 ? (
             <div className="flex h-[320px] items-center justify-center text-sm text-muted">
               No price history available.
