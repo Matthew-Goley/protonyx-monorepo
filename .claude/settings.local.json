@@ -23,30 +23,5 @@
       "Bash(git -C \"C:/Users/Matthew/Documents/_Dev_ALL/lens/_monorepo\" ls-files referral-service)",
       "Bash(git -C \"C:/Users/Matthew/Documents/_Dev_ALL/lens/_monorepo\" ls-files lens-ref-web)"
     ]
-  },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"C:/Users/Matthew/Documents/_Dev_ALL/lens/_monorepo/lens-app/scripts/bump-hook.mjs\"",
-            "timeout": 30
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "line=$(grep -oE '\"file_path\" *: *\"[^\"]*\"' | head -n1); f=$(printf '%s' \"$line\" | sed -E 's/.*: *\"//; s/\"$//'); case \"$f\" in \"\"|*CLAUDE.md|*.md|*scratchpad*|*node_modules*) : ;; *) printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"Reminder: if this edit changed documented behavior (routes, columns, widgets, env vars, conventions, versions, file layout), update the relevant CLAUDE.md in the same change.\"}}\\n' ;; esac",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
   }
 }

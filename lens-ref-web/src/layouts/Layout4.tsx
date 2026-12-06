@@ -26,9 +26,13 @@ const gradient = `linear-gradient(135deg, ${BRAND.gradientFrom}, ${BRAND.gradien
 // The claim CTA is the exit from this page: earned time only lands on an app
 // account created with this same verified email, so the button deep-links to
 // the app's sign-up tab with the address prefilled (see appSignupUrl).
+//
+// Corner radius is derived, not picked: the full-width claim button inside sits
+// in the box's bottom corners, so the box radius must be the button's 15px plus
+// the 15px gap between their edges (p-3.5 + the 1px border) to stay concentric.
 function RedemptionNote({ flow }: { flow: AccountFlow }) {
   return (
-    <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-left">
+    <div className="mt-3 rounded-[30px] border border-teal-200 bg-teal-50/70 p-3.5 text-left">
       <p className="flex items-center gap-2 text-sm font-semibold text-teal-700">
         <Check size={15} className="shrink-0" />
         {COPY.rewardSummary(flow.earnedMonths)}

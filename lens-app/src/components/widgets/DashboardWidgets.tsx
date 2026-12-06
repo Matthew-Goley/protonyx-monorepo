@@ -385,7 +385,7 @@ export function DividendCalendarWidget({ result }: { result: LensResult }) {
                 className="-mx-2 grid grid-cols-[0.7fr_0.8fr_1fr_1fr_0.8fr] items-center gap-2 rounded-sm px-2 py-2.5 text-sm transition-colors duration-200 ease-out hover:bg-card-hover"
               >
                 <span
-                  className={`inline-flex w-fit rounded-md px-2 py-0.5 text-xs font-medium ${dueColor(
+                  className={`inline-flex w-fit rounded-inner px-2 py-0.5 text-xs font-medium ${dueColor(
                     row.daysUntil,
                   )}`}
                 >

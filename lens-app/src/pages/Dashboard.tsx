@@ -94,12 +94,13 @@ function WidgetHeaderControls() {
           <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 rounded-xl border border-subtle bg-surface/90 p-3 shadow-lg shadow-black/40 backdrop-blur-md">
             <p className="mb-3 text-xs text-secondary">Reset the dashboard to its default layout?</p>
             <div className="flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
+              <Button variant="ghost" size="sm" className="rounded-inner" onClick={() => setConfirmReset(false)}>
                 Cancel
               </Button>
               <Button
                 variant="red"
                 size="sm"
+                className="rounded-inner"
                 onClick={() => {
                   gridActions?.resetLayout()
                   setConfirmReset(false)

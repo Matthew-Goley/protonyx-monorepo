@@ -131,7 +131,7 @@ export function Onboard() {
                           type="button"
                           onClick={() => removePosition(p.ticker)}
                           aria-label={`Remove ${p.ticker}`}
-                          className="btn-danger absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-md"
+                          className="btn-danger absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-inner"
                         >
                           <X size={16} />
                         </button>

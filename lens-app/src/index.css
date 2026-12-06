@@ -91,8 +91,16 @@
      dropdowns, controls) uses one flat 15px radius. rounded-full is untouched
      (stays a static 9999px, so circles/pills stay circular); elements with no
      rounded-* class were straight by design and stay straight, since only
-     utilities that read these tokens are affected. */
+     utilities that read these tokens are affected.
+
+     --radius-inner (rounded-inner) is the one exception, for an element nested
+     in a corner of a 15px container. Nested corners must be concentric: inner
+     radius = outer radius - the gap between the two edges. The standard inset
+     is 8px padding + a 1px border = 9px, so 15 - 9 = 6px. Kept as a literal
+     (not a calc on --radius) because Tailwind only emits theme variables that
+     a used utility reads. If --radius changes, change this with it. */
   --radius: 15px;
+  --radius-inner: 6px;
   --radius-xs: 15px;
   --radius-sm: 15px;
   --radius-md: 15px;

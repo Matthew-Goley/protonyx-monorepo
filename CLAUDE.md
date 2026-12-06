@@ -131,7 +131,7 @@ _monorepo/
 │   │   ├── assets/lens-arc/      # Lens Arc logo PNGs, bundled via import (mirror of ../assets/lens-arc)
 │   │   ├── lib/                  # utils.ts (cn), backend.ts (BACKEND_URL + backendFetch), persist.ts (QUERY_CACHE_KEY for the persisted react-query cache), lensData.ts (derivations), lensHistory.ts + searchHistory.ts (per-user localStorage records: past analyses, recent searches), topTickers.ts (~100-ticker instant-search index), projections.ts (5 forward-projection methods + per-CTA Lens effect, backs the Analysis chart), subscription.ts (isSubscribed), widgetRegistry.tsx (widget source of truth), widgetLayout.ts (grid geometry + fit/edit helpers)
 │   │   └── pages/                # Login (sign in/up tabs), Onboard, Dashboard, Analysis, Profile, Settings (+ settings/ master-detail parts), Success, Commodity (live instrument detail from lens-api quote+history)
-│   ├── scripts/                   # bump*.mjs version scripts + bump-hook.mjs (Claude Code Stop hook that auto-bumps PATCH); see lens-app/CLAUDE.md for the versioning rules
+│   ├── scripts/                   # bump*.mjs version scripts (run by hand, there is no auto-bump hook); see lens-app/CLAUDE.md for the versioning rules
 │   ├── assets/lens-arc/           # Lens Arc brand artwork (source of truth): lens-arc-{white,dark}, arc-{white,dark}, icon-{nobg,square,rounded}
 │   ├── public/lens-arc-icon.png   # Favicon (copy of icon-rounded), referenced from index.html
 │   ├── src/index.css              # Tailwind v4 @theme design tokens (the only live token source; tailwind.config.js below is dead)

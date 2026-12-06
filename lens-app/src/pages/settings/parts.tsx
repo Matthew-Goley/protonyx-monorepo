@@ -398,7 +398,7 @@ export function PositionsManagerPanel({
                           setSelected(p.ticker)
                           setEditOpen(true)
                         }}
-                        className="btn-accent flex h-7 w-7 items-center justify-center rounded-md"
+                        className="btn-accent flex h-7 w-7 items-center justify-center rounded-inner"
                       >
                         <Pencil size={14} />
                       </button>
@@ -409,7 +409,7 @@ export function PositionsManagerPanel({
                           e.stopPropagation()
                           removeTicker(p.ticker)
                         }}
-                        className="btn-danger flex h-7 w-7 items-center justify-center rounded-md"
+                        className="btn-danger flex h-7 w-7 items-center justify-center rounded-inner"
                       >
                         <Trash2 size={14} />
                       </button>
